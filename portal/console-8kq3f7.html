@@ -903,7 +903,7 @@ td{color:var(--text)}
 // ===== 관리자 로그인 게이트 =====
 // 지금은 데모: 클라이언트 SHA-256 검증(소프트 게이트). 백엔드 전환 시 Supabase auth.signInWithPassword + profiles.is_admin 로 교체.
 // 비밀번호는 평문이 아닌 SHA-256 해시로만 소스에 존재합니다.
-var AZ_CONSOLE_VERSION='1.34.0', AZ_CONSOLE_DATE='2026-11-27'; // 콘솔을 고칠 때마다 올린다 (사이드바·게이트에 표시)
+var AZ_CONSOLE_VERSION='1.34.1', AZ_CONSOLE_DATE='2026-11-27'; // 콘솔을 고칠 때마다 올린다 (사이드바·게이트에 표시)
 (function(){var t='v'+AZ_CONSOLE_VERSION+' · '+AZ_CONSOLE_DATE;['verTag','verGate','verFoot'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=(id==='verTag'?'v'+AZ_CONSOLE_VERSION:t)});})();
 var SKEY='az_admin_ok';
 function openConsole(){document.getElementById('gate').style.display='none';document.querySelector('.layout').style.display='flex'; resetIdle();}
@@ -1392,6 +1392,12 @@ function icRender(d){
     var dev=[]; if(r.ios) dev.push('아이폰 '+r.ios); if(r.mac) dev.push('맥 '+r.mac); var etc=r.peers-(r.ios||0)-(r.mac||0); if(etc>0) dev.push('구버전 '+etc);
     var conf=['마스터 '+(r.masters||0)]; if(r.teams) conf.push('팀 '+r.teams); if(r.parent) conf.push('상위 '+tsEsc(r.parent)); if(r.locked) conf.push('잠금'); if(r.away) conf.push('전화 중 '+r.away);
     return '<tr><td class="tsroom">'+tsEsc(r.room)+(r.title?'<div class="tsdim" style="font-weight:400;letter-spacing:0;font-family:inherit">'+tsEsc(r.title)+'</div>':'')+'</td><td class="tsmono"><b>'+(r.peers||0)+'</b>명</td><td class="tsmono">'+(r.talking?'<b class="good">'+r.talking+'</b>':'<span class="tsdim">0</span>')+'</td><td class="tsmono tsdim">'+tsEsc(dev.join(' · ')||'—')+'</td><td class="tsmono tsdim">'+conf.join(' · ')+'</td><td class="tsmono">'+icDur(r.since)+'</td><td class="tsmono">'+icMB(r.relay_rx)+'</td></tr>';
+  }).join('')+'</tbody></table>';
+  var reps=(d.reports||[]).slice().reverse();
+  html+='<div class="tstotals" style="margin-top:14px">신고 (최근 30일 · 서버 메모리 · 새 신고는 지휘소 경보·메일로 옴 · <b>24시간 안에 검토</b>)</div>';
+  if(!reps.length) html+='<div class="tsmsg" style="padding:12px 8px">신고가 없습니다.</div>';
+  else html+='<table class="tstable"><thead><tr><th>시각</th><th>방</th><th>사유</th><th>대상</th><th>신고한 사람</th><th>메모</th></tr></thead><tbody>'+reps.map(function(x){
+    return '<tr><td class="tsmono">'+tsEsc(new Date(x.at*1000).toLocaleString('ko-KR'))+'</td><td class="tsroom">'+tsEsc(x.room)+'</td><td>'+tsEsc(x.reason)+'</td><td>'+tsEsc(x.target)+' <span class="tsdim tsmono">'+tsEsc(x.target_dev)+'</span></td><td>'+tsEsc(x.by)+'</td><td class="tsdim">'+tsEsc(x.note||'')+'</td></tr>';
   }).join('')+'</tbody></table>';
   document.getElementById('icBox').innerHTML=html;
 }
