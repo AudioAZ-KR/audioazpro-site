@@ -294,6 +294,8 @@ fill('g-admin', [
    chip:{k:'lock',t:'잠김'}, d:'관리자 콘솔에 패스키로 로그인한 뒤 <b>이 페이지를 새로고침</b>하면 테스트 사이트 링크가 나타납니다.'},
   {cls:'admin', ph:1, t:'접속자 현황 (탈리 실시간)', href:'https://audioazpro.com/portal/console-8kq3f7.html',
    chip:{k:'lock',t:'잠김'}, d:'관리자 콘솔 로그인 후 표시 · 콘솔의 <b>접속자 현황</b> 탭에서도 볼 수 있습니다.'},
+  {cls:'admin', ph:1, t:'접속자 현황 (Flare Talk 실시간)', href:'https://audioazpro.com/portal/console-8kq3f7.html',
+   chip:{k:'lock',t:'잠김'}, d:'관리자 콘솔 로그인 후 표시 · 콘솔의 <b>접속자 현황</b> 탭 아래쪽.'},
 ]);
 fill('g-svc', [
   {cls:'svc', t:'GitHub · 사이트', href:'https://github.com/AudioAZ-KR/audioazpro-site', chip:{k:'auth',t:'LOGIN'},
@@ -328,7 +330,7 @@ fill('g-other', [
 /* ===== 서비스 잔량·결제일 (Supabase services/service_status · 관리자 세션 필요) ===== */
 (function(){
   var LV={over:'초과',down:'장애',warn:'경고',ok:'정상',manual:'날짜 입력',unknown:'확인 필요'}, ORD={down:0,over:0,warn:1,unknown:2,manual:3,ok:4};
-  var GRP={supabase:'서버·인프라',render:'서버·인프라',github:'서버·인프라',domain:'서버·인프라',portone:'결제',inicis:'결제',lemon:'결제',paddle:'결제',resend:'이메일',google:'이메일',apple:'앱 배포'}, GRP_ORDER=['서버·인프라','결제','이메일','앱 배포','기타'];
+  var GRP={supabase:'서버·인프라',render:'서버·인프라',flaretalk:'서버·인프라',github:'서버·인프라',domain:'서버·인프라',portone:'결제',inicis:'결제',lemon:'결제',paddle:'결제',resend:'이메일',google:'이메일',apple:'앱 배포'}, GRP_ORDER=['서버·인프라','결제','이메일','앱 배포','기타'];
   var esc=function(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
   function num(v,u){ if(v==null)return '—'; if(u==='MB'||u==='GB'){var mb=v/1048576;return mb>=1024?(mb/1024).toFixed(2)+' GB':mb.toFixed(1)+' MB'} if(u==='원')return Math.round(v).toLocaleString('ko-KR')+'원'; if(u==='USD')return '$'+Number(v).toLocaleString('en-US'); return Number(v).toLocaleString('ko-KR')+(u?' '+u:''); }
   function fmt(d){ var x=new Date(d); return (x.getMonth()+1)+'/'+x.getDate()+' '+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0'); }
@@ -381,6 +383,9 @@ fill('g-other', [
   {cls:'admin', t:'접속자 현황 (탈리 실시간)', href:tallyStatusUrl(),
    chip:{k:'live',t:'LIVE'}, d:'지역 서버 4곳(싱가폴·프랑크푸르트·오레곤·오하이오)을 한 페이지에 — 지역별 방·호스트·카메라·평균 핑(폰 보고 RTT)·서버 응답, 방별 카메라 핑, 3초 갱신. 절전 중인 지역은 첫 조회 후 채워짐.',
    warn:'관리자 패스키 세션에서만 열림 · 외부 공유 금지'},
+  {cls:'admin', t:'접속자 현황 (Flare Talk 실시간)', href:tallyStatusUrl(),
+   chip:{k:'live',t:'LIVE'}, d:'인터컴 서버(싱가포르) — 지금 열린 방·인원·말하는 중·기기(아이폰/맥)·방 구성·열린 시간·방별 중계(TURN) 사용량, 서버 켜진 뒤 누적(입장·최대 동시·인·분). 이달 중계량과 Cloudflare 무료 1,000GB 남은 양은 위 «서비스 잔량» 의 Flare Talk 타일.',
+   warn:'관리자 패스키 세션에서만 열림 · 이름·대화 내용은 표시하지 않음'},
     ].forEach(function(c){ ga.appendChild(card(c)); }); }catch(_){}
     render(r1.data,r2.data||[]);
   }
