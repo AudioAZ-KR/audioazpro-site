@@ -135,6 +135,7 @@ h1{font-size:24px;font-weight:800;margin-bottom:4px}.lead{color:var(--dim);font-
         <div class="codemsg" id="consentMsg"></div>
       </div>
       <div class="pay">
+        <p class="note" id="withdrawNote" hidden style="margin:0 0 8px;padding:9px 12px;border:1px solid var(--line);border-left:3px solid #B98A2E;font-size:12.5px;line-height:1.6"></p>
         <button class="pbtn kr" id="btnKr" onclick="pay('포트원')">구매 문의하기</button>
         <button class="pbtn" id="btnIntl" onclick="pay('Lemon')" style="display:none">Pay now</button>
         <p class="note" id="testNote" hidden style="margin-top:4px;color:#B98A2E">테스트 사이트입니다. 여기서의 결제는 실제 청구가 없는 테스트 결제이며, 3일 후 만료되는 테스트 라이선스가 발급됩니다.</p>
@@ -383,6 +384,17 @@ function renderPayButtons(){
   }
   syncBuyerCard();
 }
+// 제품별 청약철회 제한 안내 (전자상거래법 17조 2항 5호·6항) — 결제 버튼 바로 위 + 약관 동의 설명
+// 체험판이 없는 제품(무료판으로 미리 확인)은 여기에 문구를 둔다. 없으면 기존 공통 문구(7일 무료 체험) 그대로
+var WITHDRAW_NOTE={RACK:'라이선스를 컴퓨터에 등록(활성화)한 뒤에는 청약철회가 제한됩니다. 구매 전 무료판으로 기능을 확인하세요.'};
+var CONSENT_SUB_DEFAULT=null;
+function withdrawNotice(p){
+  var n=document.getElementById('withdrawNote'), sub=document.querySelector('#consentBox .chk .sub');
+  if(sub&&CONSENT_SUB_DEFAULT==null) CONSENT_SUB_DEFAULT=sub.textContent;
+  var t=WITHDRAW_NOTE[p];
+  if(n){ n.textContent=t||''; n.hidden=!t; }
+  if(sub) sub.textContent=t ? '결제 후 14일 이내이고 라이선스를 활성화하지 않았다면 전액 환불됩니다. '+t : CONSENT_SUB_DEFAULT;
+}
 // 구매 대상 제품 전환 — 이름·태그·설명·가격·주소(?p=) 갱신
 function setProduct(p){
   if(!PROD[p]) return;
@@ -393,6 +405,7 @@ function setProduct(p){
   if(tag&&PICON[p]){ tag.textContent=''; tag.style.cssText='padding:0;background:none;border-radius:10px;overflow:hidden;line-height:0'; var im=new Image(); im.src=PICON[p]; im.alt=''; im.width=44; im.height=44; im.style.cssText='width:44px;height:44px;display:block;border-radius:10px'; tag.appendChild(im); }
   try{ document.getElementById('pDesc').textContent='영구 라이선스 · '+AZ.maxDevices(p)+'대 활성화 · 무료 업데이트'; }catch(_){}
   try{ document.getElementById('svcDev').textContent='구매 후 최대 '+AZ.maxDevices(p)+'대에서 활성화 · 기기 변경 시 내 계정에서 해제 후 재활성화'; }catch(_){}
+  withdrawNotice(p);
   try{ var u=new URL(location.href); u.searchParams.set('p',p); history.replaceState(null,'',u.pathname+u.search+u.hash); }catch(_){}
   renderPrice();
 }
