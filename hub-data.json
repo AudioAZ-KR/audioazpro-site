@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T21:55+09:00",
+ "generated": "2026-12-08T14:16+09:00",
  "pages": [
   {
    "file": "beta.html",
@@ -12,6 +12,10 @@
   {
    "file": "downloads.html",
    "title": "다운로드"
+  },
+  {
+   "file": "eula-rack-az.html",
+   "title": "Rack AZ 사용권 계약(EULA)"
   },
   {
    "file": "index.html",
@@ -28,6 +32,10 @@
   {
    "file": "product-klera-voice.html",
    "title": "Klera Voice — 라이브용 제로레이턴시 AI 보이스 클린"
+  },
+  {
+   "file": "product-rack-az.html",
+   "title": "Rack AZ — 랙 배치도·커넥터 판넬·가공도"
   },
   {
    "file": "products.html",
@@ -122,6 +130,10 @@
  "console_version": "1.34.1",
  "commits_live": [
   {
+   "date": "2026-11-27T21:55:50+09:00",
+   "msg": "콘솔 v1.34.1: Flare Talk 신고 목록(접속자 현황)"
+  },
+  {
    "date": "2026-11-27T20:24:20+09:00",
    "msg": "콘솔 v1.34.0·런치패드: Flare Talk 접속자 현황(intercom-status) + 서비스 타일(중계 TURN 무료량)"
   },
@@ -148,10 +160,6 @@
   {
    "date": "2026-11-01T08:06:43+09:00",
    "msg": "크루 콘솔: 주민번호 복사에 하이픈 포함(000000-0000000)"
-  },
-  {
-   "date": "2026-10-28T15:05:46+09:00",
-   "msg": "크루 콘솔: 비공개+인원 0+지정 없음 = 개인 일정, 모집 중 집계 제외"
   }
  ],
  "commits_staging": []
