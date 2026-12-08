@@ -307,7 +307,7 @@ footer .right{margin-left:auto}footer a:hover{color:#fff}
  * 출시 때 RACK_SALE=true 로 바꾸면 checkout 으로 연결된다. */
 (function(){
   var RACK_SALE = false;
-  function isEN(){ try{ var l=localStorage.getItem('az_lang'); if(l==='en')return true; if(l==='kr')return false; }catch(_){} return !/^ko/i.test(navigator.language||''); }
+  function isEN(){ try{ var q=new URLSearchParams(location.search).get('lang'); if(q==='en')return true; if(q==='kr')return false; }catch(_){} try{ var l=localStorage.getItem('az_lang'); if(l==='en')return true; if(l==='kr')return false; }catch(_){} return !/^ko/i.test(navigator.language||''); }
   if(isEN()){
     ['rackPrice','edPrice'].forEach(function(id){ var e=document.getElementById(id); if(e) e.textContent='$199'; });
     ['rackVat','edVat'].forEach(function(id){ var e=document.getElementById(id); if(e) e.textContent='VAT not included'; });
