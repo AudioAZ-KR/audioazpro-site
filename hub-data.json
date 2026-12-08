@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T14:33+09:00",
+ "generated": "2026-12-08T14:57+09:00",
  "pages": [
   {
    "file": "beta.html",
@@ -14,8 +14,12 @@
    "title": "다운로드"
   },
   {
+   "file": "eula-mediawright.html",
+   "title": "Mediawright 사용권 계약(EULA)"
+  },
+  {
    "file": "eula-rack-az.html",
-   "title": "Rack AZ 사용권 계약(EULA)"
+   "title": "Mediawright"
   },
   {
    "file": "index.html",
@@ -34,8 +38,12 @@
    "title": "Klera Voice — 라이브용 제로레이턴시 AI 보이스 클린"
   },
   {
+   "file": "product-mediawright.html",
+   "title": "Mediawright — 랙 배치도·커넥터 판넬·가공도"
+  },
+  {
    "file": "product-rack-az.html",
-   "title": "Rack AZ — 랙 배치도·커넥터 판넬·가공도"
+   "title": "Mediawright"
   },
   {
    "file": "products.html",
@@ -163,6 +171,10 @@
   }
  ],
  "commits_staging": [
+  {
+   "date": "2026-12-08T14:33:44+09:00",
+   "msg": "Rack AZ 판매 조건 변경 반영 (스테이징): 무료판 PDF 워터마크, 가공도 정품 전용, PC 2대, 1년 무료 업데이트, 출시 기념가"
+  },
   {
    "date": "2026-12-08T14:18:17+09:00",
    "msg": "Rack AZ 페이지: ?lang=en 첫 진입에서도 달러 가격"
