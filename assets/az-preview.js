@@ -10,7 +10,7 @@
   var open = KV_PUBLIC || !LIVE;
   window.AZ_KV_OPEN = open;
   document.documentElement.classList.add(open ? 'kv-open' : 'kv-closed');
-  // Rack AZ (2026-12-08): 판매 준비 중 — 라이브에서는 '출시 준비 중', 스테이징·로컬에서만 제품 페이지·카드가 열린다.
+  // Mediawright(랙 앱 판매판, 상품 코드 RACK) (2026-12-08): 판매 준비 중 — 라이브에서는 '출시 준비 중', 스테이징·로컬에서만 제품 페이지·카드가 열린다.
   // 출시 때 RACK_PUBLIC 을 true 로.
   var RACK_PUBLIC = false;
   var rackOpen = RACK_PUBLIC || !LIVE;
