@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T17:44+09:00",
+ "generated": "2026-12-08T18:14+09:00",
  "pages": [
   {
    "file": "beta.html",
@@ -171,6 +171,10 @@
   }
  ],
  "commits_staging": [
+  {
+   "date": "2026-12-08T17:44:32+09:00",
+   "msg": "Mediawright 페이지: 회로도·케이블 목록, 장비 I/O 라이브러리(정품), 케이블 목록·라벨 CSV(정품), 회사 로고 정품 표기 (스테이징)"
+  },
   {
    "date": "2026-12-08T14:57:13+09:00",
    "msg": "랙 앱 판매판 이름 Mediawright(.pmw)로 변경 (스테이징): 새 주소 product-mediawright·eula-mediawright, 옛 주소는 넘김"
