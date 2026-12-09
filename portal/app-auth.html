@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>AudioAZ 앱 로그인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--blue:#1877F2;--blue-soft:#4D96F5;--line:#243350;--dim:#96A6BF;--text:#E9EEF7;--card:#121D33}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',system-ui,sans-serif;background:#0B1220;color:var(--text);line-height:1.6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;word-break:keep-all}
+.box{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:2px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line)}
+.hd img{height:22px;width:auto;display:block}
+.meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--dim);letter-spacing:.06em}
+.bd{padding:22px 18px 20px}
+h1{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+p.sub{font-size:13.5px;color:var(--dim);margin-bottom:18px}
+button{width:100%;height:44px;background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:2px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+button:hover{background:#0E66D6}
+button:disabled{background:#1B2A45;border-color:var(--line);color:var(--dim);cursor:default}
+.msg{margin-top:14px;font-size:13px;color:var(--dim);min-height:1em}
+.msg.err{color:#F08A8A}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="hd"><img src="/assets/logo-lockup-white.png" alt="AudioAZ"><span class="meta" id="appTag">APP AUTH</span></div>
+  <div class="bd">
+    <h1>AudioAZ 앱 로그인</h1>
+    <p class="sub">사내용 앱을 여는 창입니다. 패스키로 로그인하면 앱으로 돌아갑니다.</p>
+    <button type="button" id="btn" disabled>패스키로 로그인</button>
+    <p class="msg" id="msg"></p>
+  </div>
+</div>
+<script>
+(function(){
+  // 허용된 앱만: 돌려보낼 주소는 여기 고정 (쿼리로 받지 않음 — 열린 리다이렉트 방지)
+  var APPS={rack:{name:'RACK',cb:'kr.audioaz.rackbuilder://auth'}};
+  var q=new URLSearchParams(location.search), app=q.get('app'), state=q.get('state')||'';
+  var btn=document.getElementById('btn'), msg=document.getElementById('msg');
+  function say(t,isErr){ msg.textContent=t; msg.className='msg'+(isErr?' err':''); }
+  if(window.top!==window.self){ say('이 창은 다른 페이지 안에서 열 수 없습니다.',true); return; }
+  if(!Object.prototype.hasOwnProperty.call(APPS,app) || !/^[0-9a-f]{32}$/.test(state)){
+    say('앱에서 연 로그인 창이 아닙니다. 앱의 로그인 버튼으로 다시 열어 주세요.',true); return;
+  }
+  var target=APPS[app];
+  document.getElementById('appTag').textContent='APP AUTH · '+target.name;
+  if(!window.supabase){ say('로그인 모듈을 불러오지 못했습니다. 창을 닫고 다시 시도해 주세요.',true); return; }
+  // 브라우저에 세션을 남기지 않음(메모리만). 콘솔의 localStorage 세션도 건드리지 않음.
+  var sb=window.supabase.createClient('https://lkbbenyvchddsjsihofv.supabase.co','sb_publishable_sMTkTGD-1CktZQqirrjk6Q_0mxgpRG_',
+    {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'az-app-auth-mem',experimental:{passkey:true}}});
+  if(!(sb.auth && typeof sb.auth.signInWithPasskey==='function')){ say('패스키 모듈을 불러오지 못했습니다. 창을 닫고 다시 시도해 주세요.',true); return; }
+  btn.disabled=false;
+  btn.addEventListener('click',async function(){
+    btn.disabled=true; say('패스키를 확인하는 중입니다.');
+    try{
+      var r=await sb.auth.signInWithPasskey();
+      if(r && r.error){ say('패스키 로그인에 실패했습니다. 이 기기에 등록된 패스키인지 확인하고 다시 시도해 주세요.',true); btn.disabled=false; return; }
+      var s=(r && r.data && r.data.session) || (await sb.auth.getSession()).data.session;
+      if(!s || !s.refresh_token){ say('로그인 정보를 받지 못했습니다. 다시 시도해 주세요.',true); btn.disabled=false; return; }
+      say('로그인되었습니다. 앱으로 돌아갑니다.');
+      location.replace(target.cb+'?state='+state+'&rt='+encodeURIComponent(s.refresh_token));
+    }catch(ex){
+      say('패스키 로그인이 취소되었거나 실패했습니다. 다시 시도해 주세요.',true); btn.disabled=false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
