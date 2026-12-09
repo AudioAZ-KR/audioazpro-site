@@ -165,8 +165,8 @@ footer .right{margin-left:auto}footer a:hover{color:#fff}
       <div class="eyebrow">Rack Layout · Panel Fabrication</div>
       <h1>Mediawright</h1>
       <p class="lead">랙 정면도·뒷면부터 여러 랙을 한 장에 놓은 전체 배치도, 장비 사이 회로도와 케이블 목록, 커넥터 판넬 상세와 판넬 가공 파일(DXF·1:1 PDF)까지. 랙 도면 작업을 한 프로그램에서 끝냅니다.</p>
-      <div class="price">가격 <b id="rackPrice">₩199,000</b><span class="vat" id="rackVat">부가세 별도</span></div>
-      <div class="launch">출시 기념가 <b id="launchPrice">₩149,000</b> <span>(출시 후 한 달 · 부가세 별도)</span></div>
+      <div class="price">가격 <b id="rackPrice">₩250,000</b><span class="vat" id="rackVat">부가세 포함</span></div>
+      <div class="launch">출시 기념가 <b id="launchPrice">₩199,000</b> <span id="launchNote">(출시 후 한 달 · 부가세 포함)</span></div>
       <div class="cta">
         <span class="btn btn-primary" id="rackBuy" role="link" aria-disabled="true">출시 준비 중<small>BUY · COMING SOON</small></span>
         <a class="btn btn-ghost" href="/contact.html">문의하기</a>
@@ -294,7 +294,7 @@ footer .right{margin-left:auto}footer a:hover{color:#fff}
     <h2>라이선스</h2>
     <div class="pcards">
       <div class="pcard"><div class="plan">무료판 (Free)</div><div class="amt">무료</div><div class="vat">설계·저장 · 기간 제한 없음</div><ul><li>랙·판넬 설계, 미리보기</li><li>.pmw 저장·열기</li><li>회로도 작성 · 케이블 번호 · 회로 점검</li><li>장비 I/O 라이브러리 둘러보기</li><li>PDF 내보내기 («무료판» 워터마크 포함)</li><li>판넬 가공도·DXF는 정품 필요</li></ul><span class="btn" aria-disabled="true">다운로드 준비 중</span></div>
-      <div class="pcard hot"><div class="plan">영구 라이선스</div><div class="amt" id="edPrice">₩199,000</div><div class="vat" id="edVat">부가세 별도</div><div class="vat launch2">출시 기념가 <b id="launchPrice2">₩149,000</b> (출시 후 한 달)</div><ul><li>영구 사용 (기간 제한 없음)</li><li>맥·윈도우 PC 2대까지 등록 (본인 사용)</li><li>구매 후 1년 안에 나온 버전 무료 업데이트</li><li>워터마크 없는 PDF</li><li>판넬 가공도 · 가공 파일 (DXF · 1:1 PDF)</li><li>장비 I/O 라이브러리 (900여 모델) 사용</li><li>케이블 목록 · 라벨 CSV 내보내기</li><li>도면 제목란·판넬에 회사 로고</li></ul><span class="btn btn-primary" id="edBuy" role="link" aria-disabled="true">출시 준비 중</span></div>
+      <div class="pcard hot"><div class="plan">영구 라이선스</div><div class="amt" id="edPrice">₩250,000</div><div class="vat" id="edVat">부가세 포함</div><div class="vat launch2">출시 기념가 <b id="launchPrice2">₩199,000</b> (출시 후 한 달)</div><ul><li>영구 사용 (기간 제한 없음)</li><li>맥·윈도우 PC 2대까지 등록 (본인 사용)</li><li>구매 후 1년 안에 나온 버전 무료 업데이트</li><li>워터마크 없는 PDF</li><li>판넬 가공도 · 가공 파일 (DXF · 1:1 PDF)</li><li>장비 I/O 라이브러리 (900여 모델) 사용</li><li>케이블 목록 · 라벨 CSV 내보내기</li><li>도면 제목란·판넬에 회사 로고</li></ul><span class="btn btn-primary" id="edBuy" role="link" aria-disabled="true">출시 준비 중</span></div>
     </div>
     <p class="pnote">국내 결제(포트원·KG이니시스) · 해외 결제(Lemon Squeezy) 예정. 출시되면 구매 버튼을 눌러 로그인 후 결제 페이지로 이동합니다. 구매 후 1년이 지난 뒤 나온 버전은 업그레이드 구매로 쓸 수 있으며, 이미 산 버전은 계속 사용할 수 있습니다.</p>
   </div>
@@ -318,16 +318,17 @@ footer .right{margin-left:auto}footer a:hover{color:#fff}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/portal/az-nav.js"></script>
 <script>
-/* 가격 표시: 영어(EN)면 $199(출시 기념가 $149), 그 외 ₩199,000(₩149,000) — 모두 부가세 별도.
+/* 가격 표시: 영어(EN)면 $249(출시 기념가 $199, 세금은 결제 단계에서 계산 — 부가세 문구 숨김), 그 외 ₩250,000(₩199,000) — 원화는 부가세 포함.
  * 구매 버튼은 서버(products)에 RACK 이 등록·활성화되기 전까지 «출시 준비 중»으로 막아 둔다.
  * 출시 때 RACK_SALE=true 로 바꾸면 checkout 으로 연결된다. */
 (function(){
   var RACK_SALE = false;
   function isEN(){ try{ var q=new URLSearchParams(location.search).get('lang'); if(q==='en')return true; if(q==='kr')return false; }catch(_){} try{ var l=localStorage.getItem('az_lang'); if(l==='en')return true; if(l==='kr')return false; }catch(_){} return !/^ko/i.test(navigator.language||''); }
   if(isEN()){
-    ['rackPrice','edPrice'].forEach(function(id){ var e=document.getElementById(id); if(e) e.textContent='$199'; });
-    ['launchPrice','launchPrice2'].forEach(function(id){ var e=document.getElementById(id); if(e) e.textContent='$149'; });
-    ['rackVat','edVat'].forEach(function(id){ var e=document.getElementById(id); if(e) e.textContent='VAT not included'; });
+    ['rackPrice','edPrice'].forEach(function(id){ var e=document.getElementById(id); if(e) e.textContent='$249'; });
+    ['launchPrice','launchPrice2'].forEach(function(id){ var e=document.getElementById(id); if(e) e.textContent='$199'; });
+    ['rackVat','edVat'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display='none'; });
+    var ln=document.getElementById('launchNote'); if(ln) ln.textContent='(출시 후 한 달)';
   }
   if(!RACK_SALE) return;
   ['rackBuy','edBuy'].forEach(function(id){ var e=document.getElementById(id); if(!e) return;
