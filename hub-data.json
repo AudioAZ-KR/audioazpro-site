@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T22:52+09:00",
+ "generated": "2026-12-10T15:29+09:00",
  "pages": [
   {
    "file": "beta.html",
@@ -20,6 +20,10 @@
   {
    "file": "eula-rack-az.html",
    "title": "Mediawright"
+  },
+  {
+   "file": "eula-wave-converter.html",
+   "title": "Wave Converter AZ 사용권 계약(EULA)"
   },
   {
    "file": "index.html",
@@ -44,6 +48,10 @@
   {
    "file": "product-rack-az.html",
    "title": "Mediawright"
+  },
+  {
+   "file": "product-wave-converter.html",
+   "title": "Wave Converter AZ — 오디오 변환 · Multi WAV"
   },
   {
    "file": "products.html",
@@ -180,6 +188,10 @@
  ],
  "commits_staging": [
   {
+   "date": "2026-12-09T22:52:02+09:00",
+   "msg": "환불 정책·이용약관: «7일 무료 체험» → 제품별 무료 체험(7일 체험판·데모 또는 무료판) (스테이징)"
+  },
+  {
    "date": "2026-12-09T22:46:22+09:00",
    "msg": "Mediawright 가격 변경 (스테이징): 정가 ₩250,000·출시 기념가 ₩199,000(부가세 포함), 달러 $249·$199(부가세 문구 숨김)"
   },
@@ -206,10 +218,6 @@
   {
    "date": "2026-12-08T14:33:44+09:00",
    "msg": "Rack AZ 판매 조건 변경 반영 (스테이징): 무료판 PDF 워터마크, 가공도 정품 전용, PC 2대, 1년 무료 업데이트, 출시 기념가"
-  },
-  {
-   "date": "2026-12-08T14:18:17+09:00",
-   "msg": "Rack AZ 페이지: ?lang=en 첫 진입에서도 달러 가격"
   }
  ]
 }
