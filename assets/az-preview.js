@@ -16,4 +16,10 @@
   var rackOpen = RACK_PUBLIC || !LIVE;
   window.AZ_RACK_OPEN = rackOpen;
   document.documentElement.classList.add(rackOpen ? 'rack-open' : 'rack-closed');
+  // Wave Converter AZ (무료 오디오 변환 앱) (2026-12-10): 출시 전 — 라이브는 '출시 준비 중', 스테이징·로컬에서만 제품 페이지·카드가 열린다.
+  // 출시 때 WCAZ_PUBLIC 을 true 로.
+  var WCAZ_PUBLIC = false;
+  var wcazOpen = WCAZ_PUBLIC || !LIVE;
+  window.AZ_WCAZ_OPEN = wcazOpen;
+  document.documentElement.classList.add(wcazOpen ? 'wcaz-open' : 'wcaz-closed');
 })();
