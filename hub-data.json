@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T00:38+09:00",
+ "generated": "2026-12-13T00:41+09:00",
  "pages": [
   {
    "file": "beta.html",
@@ -51,7 +51,7 @@
   },
   {
    "file": "product-wave-converter.html",
-   "title": "Wave Converter AZ — 오디오 변환 · Multi WAV"
+   "title": "Wave Converter AZ — 오디오 변환 · Multi WAV · 편집"
   },
   {
    "file": "products.html",
@@ -188,6 +188,10 @@
  ],
  "commits_staging": [
   {
+   "date": "2026-12-13T00:38:22+09:00",
+   "msg": "Mediawright 가격 ₩249,000·$249(부가세 포함), 출시 기념가 삭제 / 환불 정책·이용약관 영문 누락 번역 보완 (스테이징)"
+  },
+  {
    "date": "2026-12-10T15:29:21+09:00",
    "msg": "Wave Converter AZ 제품 페이지·EULA·개인정보 5-2·제품/다운로드 카드 (스테이징 전용 공개, WCAZ_PUBLIC=false)"
   },
@@ -214,10 +218,6 @@
   {
    "date": "2026-12-08T17:44:32+09:00",
    "msg": "Mediawright 페이지: 회로도·케이블 목록, 장비 I/O 라이브러리(정품), 케이블 목록·라벨 CSV(정품), 회사 로고 정품 표기 (스테이징)"
-  },
-  {
-   "date": "2026-12-08T14:57:13+09:00",
-   "msg": "랙 앱 판매판 이름 Mediawright(.pmw)로 변경 (스테이징): 새 주소 product-mediawright·eula-mediawright, 옛 주소는 넘김"
   }
  ]
 }
