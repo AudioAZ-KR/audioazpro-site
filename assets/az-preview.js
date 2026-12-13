@@ -10,4 +10,9 @@
   var open = KV_PUBLIC || !LIVE;
   window.AZ_KV_OPEN = open;
   document.documentElement.classList.add(open ? 'kv-open' : 'kv-closed');
+  // Wave Converter AZ (무료 오디오 변환 앱): 2026-12-13 라이브 공개 — 제품 페이지·카드는 열고, 다운로드·앱스토어 버튼은 주소가 생길 때까지 «준비 중».
+  var WCAZ_PUBLIC = true;
+  var wcazOpen = WCAZ_PUBLIC || !LIVE;
+  window.AZ_WCAZ_OPEN = wcazOpen;
+  document.documentElement.classList.add(wcazOpen ? 'wcaz-open' : 'wcaz-closed');
 })();
