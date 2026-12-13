@@ -40,7 +40,8 @@ button:disabled{background:#1B2A45;border-color:var(--line);color:var(--dim);cur
 <script>
 (function(){
   // 허용된 앱만: 돌려보낼 주소는 여기 고정 (쿼리로 받지 않음 — 열린 리다이렉트 방지)
-  var APPS={rack:{name:'RACK',cb:'kr.audioaz.rackbuilder://auth'}};
+  var APPS={rack:{name:'RACK',cb:'kr.audioaz.rackbuilder://auth'},
+            printaz:{name:'PRINT AZ',cb:'kr.audioaz.printaz://auth'}};
   var q=new URLSearchParams(location.search), app=q.get('app'), state=q.get('state')||'';
   var btn=document.getElementById('btn'), msg=document.getElementById('msg');
   function say(t,isErr){ msg.textContent=t; msg.className='msg'+(isErr?' err':''); }
